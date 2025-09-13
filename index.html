@@ -3,71 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>消息：九三阅兵 - 抗战胜利80周年纪念</title>
+    <title>一中新少年报特刊 - 抗战胜利80周年纪念</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Noto Serif SC', 'SimSun', 'Segoe UI', serif;
         }
         
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background: #f5f1e8;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
             color: #333;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23f5f1e8" width="100" height="100"/><path fill="%23e8e0d0" opacity="0.3" d="M0 0h100v100H0z"/></svg>');
+        }
+        
+        .newspaper-title {
+            text-align: center;
+            width: 100%;
+            padding: 15px 0;
+            border-top: 4px double #b31b1b;
+            border-bottom: 4px double #b31b1b;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .newspaper-title h1 {
+            font-size: 3.5rem;
+            color: #b31b1b;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .newspaper-title .subtitle {
+            font-size: 1.4rem;
+            color: #333;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .newspaper-title .date {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 10px;
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             width: 100%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
         }
         
-        header {
-            text-align: center;
-            margin-bottom: 40px;
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            border: 1px solid #ddd;
         }
         
-        h1 {
-            font-size: 2.8rem;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            color: #7f8c8d;
-            max-width: 600px;
-            margin: 0 auto;
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
         }
         
         .image-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            margin-bottom: 30px;
-        }
-        
-        .image-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
         }
         
         .image-container {
             width: 100%;
-            height: 400px;
+            height: 350px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23e74c3c" width="100" height="100"/><path fill="%23c0392b" d="M0 0h100v100H0z"/><path fill="%23f1c40f" d="M20 20h60v60H20z"/></svg>');
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
             background-size: cover;
             background-position: center;
             position: relative;
@@ -77,9 +105,11 @@
         .image-container .placeholder-text {
             text-align: center;
             padding: 20px;
-            font-size: 1.2rem;
-            background-color: rgba(0, 0, 0, 0.6);
-            border-radius: 10px;
+            font-size: 1.8rem;
+            background-color: rgba(179, 27, 27, 0.85);
+            border-radius: 8px;
+            max-width: 80%;
+            line-height: 1.4;
         }
         
         .image-info {
@@ -87,125 +117,254 @@
         }
         
         .image-title {
-            font-size: 1.8rem;
-            color: #2c3e50;
+            font-size: 2rem;
+            color: #b31b1b;
             margin-bottom: 15px;
+            border-bottom: 2px solid #e8e0d0;
+            padding-bottom: 10px;
         }
         
         .image-description {
-            color: #7f8c8d;
-            line-height: 1.6;
+            color: #444;
+            line-height: 1.7;
+            font-size: 1.05rem;
             margin-bottom: 20px;
         }
         
         .news-content {
-            margin-top: 20px;
-            padding: 20px;
-            background-color: #f9f9f9;
-            border-radius: 10px;
-            border-left: 4px solid #e74c3c;
+            margin-top: 25px;
         }
         
         .news-content p {
-            margin-bottom: 15px;
-            line-height: 1.6;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: justify;
         }
         
         .highlight {
             font-weight: bold;
-            color: #e74c3c;
+            color: #b31b1b;
+            background: #f9f5f0;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+        
+        .icon-bar {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f5f0;
+            border-radius: 8px;
+            border: 1px solid #e8e0d0;
+        }
+        
+        .icon-item {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #b31b1b;
+        }
+        
+        .icon-item p {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            color: #666;
+        }
+        
+        .interview-draft {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+        
+        .interview-title {
+            font-size: 1.6rem;
+            color: #b31b1b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e0d0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .interview-title i {
+            margin-right: 10px;
+        }
+        
+        .draft-content {
+            background: #f9f9f7;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #b31b1b;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        .draft-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .draft-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            color: #777;
+            font-size: 0.9rem;
         }
         
         .image-meta {
             display: flex;
             justify-content: space-between;
-            color: #95a5a6;
-            font-size: 0.9rem;
-            border-top: 1px solid #f1f1f1;
+            color: #666;
+            font-size: 0.95rem;
+            border-top: 1px solid #e8e0d0;
             padding-top: 15px;
-            margin-top: 20px;
+            margin-top: 25px;
         }
         
         footer {
             text-align: center;
-            margin-top: 40px;
-            color: #7f8c8d;
+            margin-top: 50px;
+            color: #666;
             font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            width: 100%;
         }
         
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.2rem;
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .newspaper-title h1 {
+                font-size: 2.8rem;
             }
             
             .image-container {
                 height: 300px;
             }
-            
-            .image-title {
-                font-size: 1.5rem;
-            }
         }
         
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.8rem;
+        @media (max-width: 600px) {
+            .newspaper-title h1 {
+                font-size: 2.2rem;
             }
             
             .image-container {
                 height: 250px;
             }
             
-            .image-info {
-                padding: 15px;
+            .image-title {
+                font-size: 1.6rem;
             }
             
-            .image-meta {
-                flex-direction: column;
-                gap: 10px;
+            .icon-bar {
+                flex-wrap: wrap;
+                gap: 15px;
             }
         }
     </style>
 </head>
 <body>
+    <div class="newspaper-title">
+        <h1>一中新少年报</h1>
+        <div class="subtitle">纪念中国人民抗日战争暨世界反法西斯战争胜利80周年特刊</div>
+        <div class="date">2025年9月13日 星期六 第1期</div>
+    </div>
+    
     <div class="container">
-        <header>
-            <h1>新闻报道</h1>
-            <p class="subtitle">纪念中国人民抗日战争暨世界反法西斯战争胜利80周年</p>
-        </header>
-        
-        <div class="image-card">
-            <div class="image-container">
-                <div class="placeholder-text">抗战胜利80周年纪念大会在天安门广场隆重举行</div>
-            </div>
-            <div class="image-info">
-                <h2 class="image-title">中国举行九三阅兵隆重纪念抗战胜利80周年</h2>
-                <p class="image-description">今日上午，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会在北京天安门广场隆重举行。中共中央总书记、国家主席、中央军委主席习近平出席大会并发表重要讲话。</p>
-                
-                <div class="news-content">
-                    <p>上午10时，大会正式开始。中国人民解放军联合军乐团奏响《义勇军进行曲》，全场高唱中华人民共和国国歌。随后，习近平发表重要讲话，<span class="highlight">强调要铭记历史、缅怀先烈、珍爱和平、开创未来</span>。</p>
-                    
-                    <p>讲话结束后，阅兵式正式开始。习近平乘坐检阅车，检阅了由中国人民解放军各部队组成的44个地面方队。受阅官兵军容严整、精神抖擞，展示了人民军队现代化建设的成果。</p>
-                    
-                    <p>分列式上，徒步方队、装备方队和空中梯队依次通过天安门广场。参阅装备均为国产现役主战装备，其中多项装备为首次亮相，展现了中国国防和军队现代化建设的重大进展。</p>
-                    
-                    <p>此次阅兵安排了曾参加抗日战争的老兵乘车方队，体现了国家对抗战老兵的崇高敬意。大会在《和平颂》的乐曲声中圆满结束。</p>
-                    
-                    <p>党和国家领导人、抗战老战士代表、海外侨胞代表、国际友人代表及首都各界群众代表参加了大会。多个国家的驻华使节和军事代表团也应邀观礼。</p>
-                    
-                    <p>大会结束后，举行了盛大的群众游行活动，各界群众通过多种形式表达了热爱和平、振兴中华的美好愿望。</p>
+        <div class="main-content">
+            <div class="image-card">
+                <div class="image-container">
+                    <div class="placeholder-text">隆重纪念抗战胜利80周年 天安门广场举行盛大阅兵式</div>
                 </div>
-                
-                <div class="image-meta">
-                    <span>编辑人：刘承泰</span>
-                    <span>编辑日期: 2025年9月13日</span>
+                <div class="image-info">
+                    <h2 class="image-title">中国举行九三阅兵隆重纪念抗战胜利80周年</h2>
+                    <p class="image-description">今日上午，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会在北京天安门广场隆重举行。中共中央总书记、国家主席、中央军委主席习近平出席大会并发表重要讲话。</p>
+                    
+                    <div class="icon-bar">
+                        <div class="icon-item">
+                            <i class="fas fa-microphone"></i>
+                            <p>重要讲话</p>
+                        </div>
+                        <div class="icon-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>胜利纪念</p>
+                        </div>
+                        <div class="icon-item">
+                            <i class="fas fa-dove"></i>
+                            <p>珍爱和平</p>
+                        </div>
+                        <div class="icon-item">
+                            <i class="fas fa-flag"></i>
+                            <p>伟大复兴</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-content">
+                        <p>上午10时，大会正式开始。中国人民解放军联合军乐团奏响《义勇军进行曲》，全场高唱中华人民共和国国歌。随后，习近平发表重要讲话，<span class="highlight">强调要铭记历史、缅怀先烈、珍爱和平、开创未来</span>。</p>
+                        
+                        <p>讲话结束后，阅兵式正式开始。习近平乘坐检阅车，检阅了由中国人民解放军各部队组成的44个地面方队。受阅官兵军容严整、精神抖擞，展示了人民军队现代化建设的成果。</p>
+                        
+                        <p>分列式上，徒步方队、装备方队和空中梯队依次通过天安门广场。参阅装备均为国产现役主战装备，其中多项装备为首次亮相，展现了中国国防和军队现代化建设的重大进展。</p>
+                        
+                        <p>此次阅兵安排了曾参加抗日战争的老兵乘车方队，体现了国家对抗战老兵的崇高敬意。大会在《和平颂》的乐曲声中圆满结束。</p>
+                        
+                        <p>党和国家领导人、抗战老战士代表、海外侨胞代表、国际友人代表及首都各界群众代表参加了大会。多个国家的驻华使节和军事代表团也应邀观礼。</p>
+                        
+                        <p>大会结束后，举行了盛大的群众游行活动，各界群众通过多种形式表达了热爱和平、振兴中华的美好愿望。</p>
+                    </div>
+                    
+                    <div class="image-meta">
+                        <span><i class="fas fa-pencil-alt"></i> 编辑：刘承泰</span>
+                        <span><i class="far fa-calendar-alt"></i> 日期：2025年9月13日</span>
+                    </div>
                 </div>
             </div>
         </div>
         
-        <footer>
-            <p>© 2025 中国人民抗日战争暨世界反法西斯战争胜利80周年纪念活动</p>
-        </footer>
+        <div class="sidebar">
+            <div class="interview-draft">
+                <h3 class="interview-title"><i class="fas fa-file-alt"></i> 采访草稿</h3>
+                <div class="draft-content">
+                    <p> 采访对象：观看或参加阅兵式的抗战老兵。</p>
+                    
+                    <p> 采访用具：纸、笔。</p>
+                    
+                    <p> 采访目的：了解各方对于中国九三阅兵的看法。</p>
+                    
+                    <p> 采访问题： “在那样艰苦卓绝的环境下，支撑着您和战友们坚持战斗下去的信念是什么？”</p>
+		    <p>“您最想对今天的年轻人，尤其是年轻一代的军人说些什么？您希望他们如何理解和传承抗战精神？”</p>
+                    <p>“观看今天的纪念大会和阅兵式，您对于我们祖国今天的发展最大的感受是什么？”</p>
+                </div>
+                <div class="draft-meta">
+                    <span>记者：刘承泰</span>
+                    <span>地点：天安门广场</span>
+                </div>
+            </div>
+            
+            <div class="interview-draft">
+                <h3 class="interview-title"><i class="fas fa-history"></i> 历史回顾</h3>
+                <div class="draft-content">
+                    <p>1937年7月7日，卢沟桥事变标志着中国全面抗战的开始。</p>
+                    
+                    <p>1945年8月15日，日本宣布无条件投降，中国人民抗日战争取得最终胜利。</p>
+                    
+                    <p>抗日战争是近代以来中国抗击外敌入侵第一次取得完全胜利的民族解放战争。</p>
+                    
+                    <p>中国战场是世界反法西斯战争的东方主战场，中国人民以巨大民族牺牲支撑起了东方主战场。</p>
+                </div>
+            </div>
+        </div>
     </div>
+    
+    <footer>
+        <p>© 2025 一中新少年报 - 中国人民抗日战争暨世界反法西斯战争胜利80周年纪念特刊</p>
+    </footer>
 </body>
 </html>
